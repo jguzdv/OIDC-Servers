@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Security.Claims;
 
 using JGUZDV.OIDC.ProtocolServer.Configuration;
-using JGUZDV.OIDC.ProtocolServer.Extensions;
 using JGUZDV.OIDC.ProtocolServer.OpenIddictExt;
 using JGUZDV.OIDC.ProtocolServer.OpenTelemetry;
 

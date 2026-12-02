@@ -1,19 +1,25 @@
 using System.Diagnostics.Metrics;
-using JGUZDV.AspNetCore.Extensions.OpenTelemetry;
+using JGUZDV.Extensions.OpenTelemetry;
 using JGUZDV.OIDC.ProtocolServer.Model;
 
 using Microsoft.Extensions.Options;
 
 namespace OIDC.ProtocolServer.OpenTelemetry;
 
-public class MeterContainer : AbstractJguZdvMeter
+public class MeterContainer
 {
+    private readonly Meter _meter;
     private readonly Counter<int> _oidcAuthorizeClientCounter;
 
 
-    public MeterContainer(IOptions<AspNetCoreOpenTelemetryOptions> options) : base(options)
+    public MeterContainer(IMeterFactory meterFactory, IOptions<JGUZDVOpenTelemetryOptions> options)
     {
-        _oidcAuthorizeClientCounter = Meter.CreateCounter<int>(
+        _meter = meterFactory.Create(new MeterOptions(options.Value.UseMeter?.MeterName ?? "oidc.protocol.server")
+        {
+            Version = options.Value.UseMeter?.MeterVersion
+        });
+
+        _oidcAuthorizeClientCounter = _meter.CreateCounter<int>(
             name: "oidc.protocol.server.authorize.client.count",
             description: "Counter for oidc authorize requests.");
     }

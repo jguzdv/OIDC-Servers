@@ -20,8 +20,11 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Logging;
 
 using OIDC.ProtocolServer.OpenTelemetry;
-using Quartz;
+
 using OpenIddict.Abstractions;
+using OpenIddict.EntityFrameworkCore.Models;
+
+using Quartz;
 
 using BlazorInteractivityModes = JGUZDV.AspNetCore.Hosting.Components.BlazorInteractivityModes;
 using Constants = JGUZDV.OIDC.ProtocolServer.Constants;
@@ -138,6 +141,8 @@ services.AddAuthentication(options =>
 
 services.AddTransient<IPostConfigureOptions<OpenIdConnectOptions>, PostConfigureOIDCOptions>();
 
+services.AddQuartz();
+
 services.AddQuartzHostedService(
     opts => opts.WaitForJobsToComplete = true);
 services.AddOpenIddict()
@@ -148,7 +153,7 @@ services.AddOpenIddict()
             .UseDbContext<ApplicationDbContext>();
 
         // Our own application manager, that will handle some left overs stuff from migrating from IdentityServer4.
-        options.ReplaceApplicationManager<JGUApplicationManager>();
+        options.ReplaceApplicationManager<OpenIddictEntityFrameworkCoreApplication, JGUApplicationManager<OpenIddictEntityFrameworkCoreApplication>>();
 
         // This enables removal of old tokens
         options.UseQuartz();
