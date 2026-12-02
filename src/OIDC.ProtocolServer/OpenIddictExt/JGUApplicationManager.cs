@@ -11,14 +11,14 @@ using OpenIddict.EntityFrameworkCore.Models;
 
 namespace JGUZDV.OIDC.ProtocolServer.OpenIddictExt
 {
-    public class JGUApplicationManager : OpenIddictApplicationManager<OpenIddictEntityFrameworkCoreApplication>
+    public class JGUApplicationManager<OpenIddictEntityFrameworkCoreApplication> : OpenIddictApplicationManager<OpenIddictEntityFrameworkCoreApplication> where OpenIddictEntityFrameworkCoreApplication : class
     {
         public JGUApplicationManager(
             IOpenIddictApplicationCache<OpenIddictEntityFrameworkCoreApplication> cache,
             ILogger<OpenIddictApplicationManager<OpenIddictEntityFrameworkCoreApplication>> logger,
             IOptionsMonitor<OpenIddictCoreOptions> options,
-            IOpenIddictApplicationStoreResolver resolver)
-            : base(cache, logger, options, resolver)
+            IOpenIddictApplicationStore<OpenIddictEntityFrameworkCoreApplication> store)
+            : base(cache, logger, options, store)
         { }
 
         protected override async ValueTask<bool> ValidateClientSecretAsync(string secret, string comparand, CancellationToken cancellationToken = default)
